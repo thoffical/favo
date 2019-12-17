@@ -1,3 +1,6 @@
+v8.0.2
+- better xbmcvfs support
+
 v8.0.1
 - bump
 
