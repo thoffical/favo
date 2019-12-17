@@ -2,7 +2,7 @@
 
 import os, sys, re
 import xbmc, xbmcgui, xbmcaddon, xbmcvfs
-from xml.dom.minidom import parse
+from xml.dom.minidom import parseString
 
 ADDON        = xbmcaddon.Addon()
 ADDONID      = ADDON.getAddonInfo('id')
@@ -43,7 +43,8 @@ class Main:
         # Check to see if file exists
         if xbmcvfs.exists(self.fav_file):
             found = True
-            self.doc = parse(self.fav_file)
+            data = xbmcvfs.File(self.fav_file).read()
+            self.doc = parseString(data)
             favourites = self.doc.documentElement.getElementsByTagName('favourite')
         else:
             found = False
