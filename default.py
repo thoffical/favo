@@ -1,14 +1,19 @@
 # Credits to CF2009 for the original favourites script.
 
-import os, sys, re
-import xbmc, xbmcgui, xbmcaddon, xbmcvfs
-from xml.dom.minidom import parse
+import os
+import sys
+import re
+import xbmc
+import xbmcgui
+import xbmcaddon
+import xbmcvfs
+from xml.dom.minidom import parseString
 
-ADDON        = xbmcaddon.Addon()
-ADDONID      = ADDON.getAddonInfo('id')
+ADDON = xbmcaddon.Addon()
+ADDONID = ADDON.getAddonInfo('id')
 ADDONVERSION = ADDON.getAddonInfo('version')
-CWD          = ADDON.getAddonInfo('path')
-LANGUAGE     = ADDON.getLocalizedString
+CWD = ADDON.getAddonInfo('path')
+LANGUAGE = ADDON.getLocalizedString
 
 def log(txt):
     message = '%s: %s' % (ADDONID, txt)
@@ -41,7 +46,8 @@ class Main:
         # Check to see if file exists
         if xbmcvfs.exists(self.fav_file):
             found = True
-            self.doc = parse(self.fav_file)
+            data = xbmcvfs.File(self.fav_file).read()
+            self.doc = parseString(data)
             favourites = self.doc.documentElement.getElementsByTagName('favourite')
         else:
             found = False
