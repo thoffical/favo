@@ -1,3 +1,6 @@
+v8.1.0
+- get favourites using json-rpc
+
 v8.0.2
 - better xbmcvfs support
 
