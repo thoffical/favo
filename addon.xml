@@ -104,7 +104,7 @@
 		<disclaimer lang="tr_TR">Düzgün kullanılabilmesi için dış görünüm desteğine ihtiyacınız var</disclaimer>
 		<disclaimer lang="zh_CN">正常使用需要皮肤支持</disclaimer>
 		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE Version 2</license>
+		<license>GPL-2.0-only</license>
 		<forum>https://forum.kodi.tv/showthread.php?tid=114671</forum>
 		<source>https://gitlab.com/ronie/script.favourites</source>
 		<assets>
