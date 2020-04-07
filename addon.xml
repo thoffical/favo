@@ -110,5 +110,6 @@
 		<assets>
 			<icon>resources/icon.png</icon>
 		</assets>
+		<news>- get favourites using json-rpc instead of parsing the favourites.xml file</news>
 	</extension>
 </addon>
