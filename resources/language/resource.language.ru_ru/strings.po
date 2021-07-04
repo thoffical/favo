@@ -18,11 +18,11 @@ msgstr ""
 
 msgctxt "Addon Summary"
 msgid "Favourites script"
-msgstr "Скрипт "Избранное""
+msgstr "Скрипт Избранное"
 
 msgctxt "Addon Description"
 msgid "Fetches item from your Kodi favourites to populate Home menu/submenu with custom buttons."
-msgstr "Извлекает информацию из Вашего меню "Избранное" и отображает дополнительные кнопки в главном меню и подменю."
+msgstr "Извлекает информацию из Вашего меню Избранное и отображает дополнительные кнопки в главном меню и подменю."
 
 msgctxt "Addon Disclaimer"
 msgid "Needs skin support for it to be used properly"
