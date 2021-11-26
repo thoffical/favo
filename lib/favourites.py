@@ -39,8 +39,15 @@ class MAIN():
     def _get_favs(self):
         data = xbmc.executeJSONRPC('{"jsonrpc":"2.0", "method":"Favourites.GetFavourites", "params":{"properties":["window", "windowparameter", "thumbnail", "path"]}, "id":1}')
         favs = json.loads(data)
-        if 'result' in favs:
-            return favs['result']['favourites']
+        for retry in range(3):
+            if 'error' in favs: # script may have run at startup before the json interface is fully up and running
+                xbmc.sleep(1000)
+                data = xbmc.executeJSONRPC('{"jsonrpc":"2.0", "method":"Favourites.GetFavourites", "params":{"properties":["window", "windowparameter", "thumbnail", "path"]}, "id":1}')
+                favs = json.loads(data)
+            elif 'result' in favs: # got results
+                return favs['result']['favourites']
+            else: # user has no favourites
+                return
 
     def _set_properties(self, listing):
         self.WINDOW = xbmcgui.Window(10000)
